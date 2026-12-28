@@ -441,7 +441,7 @@ fun StatsScreen(
                 )
                 Text("Họ và tên: Dương Thị Anh Phương")
                 Text("MSSV: K235480106056")
-                Text("Lớp: K59KTP (Học phần TEE0419 - 59KMT)")
+                Text("Lớp: K59KTP")
                 Text(
                     text = "Sản phẩm Bài tập số 2 — Vibe coding ứng dụng Android",
                     fontSize = 13.sp,
