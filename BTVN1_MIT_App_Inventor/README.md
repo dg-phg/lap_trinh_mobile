@@ -2,7 +2,8 @@
 
 - **Họ và tên:** Dương Thị Anh Phương
 - **Mã sinh viên:** `K235480106056`
-- **Lớp:** `K59KTP` (Nhóm học phần `59KMT` — Mã HP: `TEE0419`)
+- **Lớp:** `K59KTP` (Nhóm học phần `59KMT`)
+- **Trường:** Trường Đại học Kỹ thuật Công nghiệp – Đại học Thái Nguyên
 - **Đề tài ứng dụng:** Ứng dụng **Giải Phương Trình Bậc 2 ($ax^2 + bx + c = 0$)** bằng MIT App Inventor (3 màn hình)
 
 ---

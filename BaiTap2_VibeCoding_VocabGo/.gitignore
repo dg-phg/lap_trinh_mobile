@@ -1,0 +1,25 @@
+# Gradle & Build outputs
+.gradle/
+build/
+app/build/
+captures/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Local configuration & secrets (KHÔNG đẩy lên GitHub)
+local.properties
+*.keystore
+*.jks
+*.env
+
+# IDE files
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# External native build
+.externalNativeBuild/
+.cxx/

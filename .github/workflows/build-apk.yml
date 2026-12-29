@@ -1,4 +1,4 @@
-name: Build StudyFocus Debug APK
+name: Build VocabGo Debug APK
 
 on:
   push:
@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: BaiTap2_VibeCoding_StudyFocus
+        working-directory: BaiTap2_VibeCoding_VocabGo
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -32,5 +32,5 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: StudyFocus-debug-apk
-          path: BaiTap2_VibeCoding_StudyFocus/app/build/outputs/apk/debug/app-debug.apk
+          name: VocabGo-debug-apk
+          path: BaiTap2_VibeCoding_VocabGo/app/build/outputs/apk/debug/app-debug.apk

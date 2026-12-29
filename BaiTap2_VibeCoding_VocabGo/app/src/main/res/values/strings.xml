@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">VocabGo</string>
+    <string name="app_full_name">VocabGo – Chinese Vocabulary Learning</string>
+    <string name="app_slogan">Learn Chinese Every Day</string>
+    <string name="widget_description">Ghi chú từ mới tiếng Trung Giản thể ngoài màn hình chính, giúp ôn tập mỗi ngày không cần mở app.</string>
+</resources>

@@ -1,0 +1,11 @@
+.idea/
+.gradle/
+build/
+**/build/
+local.properties
+**/local.properties
+*.iml
+.DS_Store
+Thumbs.db
+YEU_CAU.docx
+yc.docx
