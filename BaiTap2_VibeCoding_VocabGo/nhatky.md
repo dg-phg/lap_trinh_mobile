@@ -1,113 +1,110 @@
 # Nhật ký thực hiện dự án VocabGo – Chinese Vocabulary Learning
 
-> **Hướng dẫn sử dụng file nhật ký:** Đây là mẫu nhật ký chi tiết phục vụ nộp bài tập lớn môn *Phát triển ứng dụng trên thiết bị di động*. Sinh viên hãy điền ngày thực hiện thực tế, ghi chú trải nghiệm cá nhân và bổ sung các ảnh chụp màn hình thật vào thư mục `images/` theo đúng tên file tương ứng.
-
 - **Sinh viên thực hiện:** Dương Thị Anh Phương
 - **Mã sinh viên:** `K235480106056`
 - **Lớp:** `K59KTP` (Nhóm học phần `59KMT`)
 - **Trường:** Trường Đại học Kỹ thuật Công nghiệp – Đại học Thái Nguyên
-- **Ứng dụng:** VocabGo – Chinese Vocabulary Learning
-- **Thời gian thực hiện:** [Điền ngày bắt đầu – ngày hoàn thành]
+- **Ứng dụng:** **VocabGo – Chinese Vocabulary Learning** (Học tiếng Trung Giản thể HSK 1–6)
+- **Thời gian thực hiện:** 29/12/2026
 - **Link repository GitHub:** https://github.com/dg-phg/lap_trinh_mobile
 
 ---
 
 ## 1. Ý tưởng xây dựng ứng dụng VocabGo
 
-Xuất phát từ nhu cầu tự học tiếng Trung phổ thông (HSK 1–6) của người Việt Nam, em lựa chọn xây dựng ứng dụng **VocabGo** giúp quản lý từ vựng có hệ thống (chữ Hán, Pinyin có dấu thanh, nghĩa tiếng Việt, câu ví dụ), ôn tập chủ động bằng thẻ Flashcard lật 3D, kiểm tra trắc nghiệm và hỗ trợ dịch câu Trung – Việt kèm phân tích ngữ pháp ngay trên điện thoại Android.
+Xuất phát từ nhu cầu tự học tiếng Trung Giản thể phổ thông (HSK 1–6 chuẩn 3.0) của người Việt Nam, em lựa chọn xây dựng ứng dụng **VocabGo** giúp quản lý kho từ vựng đồ sộ (~5.600+ từ đầy đủ chữ Hán Giản thể, Pinyin có dấu thanh, nghĩa tiếng Việt, từ loại và câu ví dụ), học bằng Flashcard 3D theo từng trình độ, luyện trắc nghiệm theo HSK 1–6, dịch câu Trung – Việt kèm nhập giọng nói (Mic) & phân tích ngữ pháp, cùng tiện ích **Ghi chú từ mới chạy ngầm ngoài màn hình chính điện thoại**.
 
 ## 2. Mục tiêu và đối tượng sử dụng
 
-- **Đối tượng sử dụng:** Người Việt Nam học tiếng Trung từ sơ cấp đến nâng cao (đặc biệt là người ôn thi HSK 1–6).
-- **Mục tiêu:** Xây dựng sản phẩm Android hoàn chỉnh bằng Kotlin + Jetpack Compose + Material 3 + Room Database theo kiến trúc MVVM, có dữ liệu mẫu sẵn để dùng ngay khi cài đặt và hoạt động ngoại tuyến ổn định.
+- **Đối tượng sử dụng:** Người Việt Nam học tiếng Trung Giản thể từ cơ bản đến nâng cao (đặc biệt là người ôn thi HSK 1–6 chuẩn 3.0).
+- **Mục tiêu:** Xây dựng ứng dụng Android chạy thực tế trên điện thoại bằng Kotlin + Jetpack Compose + Material 3 + Room Database theo kiến trúc MVVM, có dữ liệu học tập đầy đủ hoạt động ngoại tuyến không cần đăng nhập.
 
-## 3. Các chức năng đã xác định
+## 3. Các chức năng đã xác định và hoàn thiện
 
-1. Màn hình khởi động (Splash Screen) và Trang chủ Dashboard thống kê dữ liệu thật từ Room.
-2. Quản lý từ vựng (CRUD, tìm kiếm, lọc HSK 1–6, lọc chủ đề, yêu thích) và Quản lý chủ đề.
-3. Học từ vựng bằng Flashcard 2 mặt lật 3D, ưu tiên từ chưa nhớ, lưu tiến độ vào Room.
-4. Kiểm tra trắc nghiệm 4 dạng câu hỏi, giải thích đáp án và lưu lịch sử điểm số.
-5. Dịch câu hai chiều Trung – Việt kèm phân tích từng từ, cấu trúc ngữ pháp và lưu câu dịch.
-6. Phát âm tiếng Trung bằng Android `TextToSpeech` (Mandarin).
-7. Thống kê học tập trực quan (biểu đồ Compose Canvas, tiến độ HSK) và Nhắc nhở học hằng ngày bằng `AlarmManager` + Notification.
-8. Màn hình Cá nhân & Cài đặt (sửa tên, mục tiêu ngày, chọn HSK, âm thanh, chế độ Sáng/Tối).
+1. **Màn hình khởi động (Splash Screen)** và **Trang chủ (Dashboard)** thống kê số liệu thực tế từ Room Database, hiển thị lộ trình **HSK 1 – HSK 6** bấm vào học Flashcard ngay kèm biểu đồ học tập 7 ngày (Compose Canvas).
+2. **Quản lý kho từ vựng (~5.667 từ Tiếng Trung Giản thể HSK 1–6):** thêm, sửa, xóa, tìm kiếm, lọc theo HSK/chủ đề/yêu thích, nghe phát âm và ghim từ ra màn hình chính.
+3. **Học bằng Flashcard 3D:** lật thẻ 2 mặt mượt mà, lọc theo trình độ HSK hoặc chủ đề, ưu tiên từ chưa nhớ, lưu tiến độ vào Room Database.
+4. **Kiểm tra từ vựng (Quiz):** chọn trình độ **HSK 1–6** hoặc **Trộn lẫn**, 4 dạng câu hỏi trắc nghiệm, giải thích đáp án và lưu lịch sử điểm số.
+5. **Dịch thuật & Phân tích câu:** dịch hai chiều Trung ↔ Việt (hỗ trợ cả Dịch nhanh Online và Từ điển Offline thông minh), **nhập bằng giọng nói (Micro)**, tách từ & nhận diện ngữ pháp, lưu câu dịch.
+6. **Tiện ích Ghi chú từ mới ngoài màn hình chính (Home Screen Widget):** chạy ngầm tự cập nhật từ mới Giản thể, cho phép bấm *Từ khác* hoặc *Đã nhớ* ngay ngoài màn hình chính không cần mở app.
+7. **Cá nhân & Cài đặt:** tùy chỉnh tên hiển thị, mục tiêu từ/ngày, cấp độ HSK, nhắc nhở học hằng ngày bằng `AlarmManager` + Notification, bật/tắt âm thanh TTS và Chế độ tối (Dark Mode).
 
 ## 4. Quá trình sử dụng AI để xây dựng prompt
 
-- **Ngày thực hiện:** [Điền ngày]
-- **Mô tả quá trình:** [Ghi lại quá trình trao đổi với AI để làm rõ ý tưởng, yêu cầu giao diện pastel, kiến trúc MVVM, 8 bảng Room Database và các chức năng chi tiết.]
+Em sử dụng ChatGPT để phân tích ý tưởng, hoàn thiện yêu cầu giao diện pastel, kiến trúc MVVM, cơ sở dữ liệu Room 8 bảng và cấu trúc prompt chi tiết dùng cho Google AI Studio.
 
-![Xây dựng và tinh chỉnh prompt](images/01-y-tuong-prompt.png)
+![Xây dựng và tinh chỉnh prompt trên ChatGPT](images/01-y-tuong-prompt.png)
 
 ## 5. Quá trình tạo mã nguồn bằng Google AI Studio
 
-- **Ngày thực hiện:** [Điền ngày]
-- **Mô tả quá trình:** [Ghi lại cách đưa prompt hoàn chỉnh vào công cụ AI để sinh cấu trúc dự án Android, cấu hình Gradle, Room Database, ViewModel và các màn hình Compose.]
+Sau khi hoàn thiện prompt, em dán toàn bộ yêu cầu vào **Google AI Studio** (đăng nhập bằng tài khoản sinh viên `k235480106056@tnut.edu.vn`) để sinh cấu trúc thư mục, cấu hình Gradle và toàn bộ các module Kotlin (Room Database, ViewModel, Jetpack Compose UI, Translation, Speech, Notification).
 
-![Sinh mã nguồn bằng AI Studio](images/02-aistudio-sinh-code.png)
+![Đưa prompt hoàn chỉnh vào Google AI Studio](images/02-aistudio-prompt.png)
 
-## 6. Quá trình kiểm tra và chỉnh sửa mã nguồn
+![Google AI Studio sinh cấu trúc thư mục và cấu hình Gradle](images/03-aistudio-sinh-code.png)
 
-- **Ngày thực hiện:** [Điền ngày]
-- **Các hạng mục đã rà soát:**
-  - Kiểm tra đầy đủ file cấu hình Gradle (`settings.gradle.kts`, `build.gradle.kts`, `app/build.gradle.kts`, `libs.versions.toml`).
-  - Kiểm tra 8 bảng Room Entity, DAO, Repository, dữ liệu mẫu 60 từ vựng + 12 câu mẫu khởi tạo 1 lần duy nhất.
-  - Kiểm tra tách biệt `TranslationRepository` (chế độ Demo Offline minh bạch và `GeminiTranslationRepository` đọc key từ `local.properties`).
-  - Kiểm tra quản lý vòng đời `TextToSpeech` và quyền thông báo `POST_NOTIFICATIONS`.
-  - [Bổ sung các lỗi thực tế bạn đã gặp và cách sửa trong quá trình chạy thử.]
+![Google AI Studio sinh các file mã nguồn Kotlin theo kiến trúc MVVM](images/04-aistudio-files.png)
+
+## 6. Quá trình kiểm tra, nâng cấp và chỉnh sửa mã nguồn
+
+Trong quá trình rà soát và kiểm thử thực tế, em đã kiểm tra và nâng cấp thêm các hạng mục quan trọng:
+- Nạp trực tiếp kho từ vựng từ bộ giáo trình tiếng Trung cá nhân (HSK 1–4) kết hợp chuẩn **HSK 3.0 (HSK 1–6)** lên hơn **5.600 từ Tiếng Trung Giản thể** trong `app/src/main/assets/vocab_seed.json`, nạp 1 lần duy nhất trong transaction SQLite.
+- Thêm danh sách 6 trình độ **HSK 1 – Hán ngữ 1** đến **HSK 6 – Hán ngữ 6** có vòng tròn tiến độ ngay trên Trang chủ để mở thẳng Flashcard theo từng trình độ.
+- Nâng cấp chức năng Dịch câu linh hoạt (Dịch nhanh Online + Từ điển Offline tách từ tự động + nhận diện 15 mẫu ngữ pháp + nút **Micro nhập giọng nói**).
+- Bổ sung lọc chọn **HSK 1–6 hoặc Trộn lẫn** trong Kiểm tra từ vựng (Quiz).
+- Bổ sung **Tiện ích Ghi chú từ mới ngoài màn hình chính** (`VocabNoteWidgetProvider`) hoạt động chạy ngầm.
+- Rà soát biên dịch Gradle (`assembleDebug`) và Android Lint (`lintDebug`) đạt **0 lỗi, 0 cảnh báo**.
 
 ## 7. Quá trình đưa mã nguồn lên GitHub
 
-- **Ngày thực hiện:** [Điền ngày]
-- **Mô tả thao tác:** Tạo repository Public trên GitHub, kiểm tra `.gitignore` để không đẩy `local.properties` hay thư mục `build/`, thực hiện `git init`, `git add .`, `git commit`, `git push`.
+Tạo `.gitignore` chặn các file cục bộ (`local.properties`, `build/`, `.gradle/`, `.idea/`), cấu hình GitHub Actions tự build APK (`.github/workflows/build-apk.yml`) và đẩy toàn bộ mã nguồn lên repository Public: https://github.com/dg-phg/lap_trinh_mobile.
 
-![Đưa mã nguồn lên GitHub](images/03-push-github.png)
+## 8. Quá trình clone và mở dự án trên Android Studio
 
-## 8. Quá trình clone dự án
+Clone/mở dự án `VocabGo` trên **Android Studio**, thực hiện Gradle Sync thành công và biên dịch xuất file `app-debug.apk` (kích thước 16.6 MB).
 
-- **Ngày thực hiện:** [Điền ngày]
-- **Mô tả thao tác:** Thực hiện clone repository về máy bằng `git clone <link-repo>` hoặc trực tiếp qua tính năng *Get from VCS* của Android Studio.
+![Mở dự án VocabGo và kiểm tra file app-debug.apk trên Android Studio](images/05-android-studio-apk.png)
 
-## 9. Quá trình mở và chạy trên Android Studio
+## 9. Kết quả chạy thử thực tế trên điện thoại Android
 
-- **Ngày thực hiện:** [Điền ngày]
-- **Mô tả thao tác:** Mở dự án `VocabGo` bằng Android Studio, đồng bộ Gradle Sync thành công và chạy thử trên Emulator / điện thoại thật.
+Cài đặt file `app-debug.apk` trực tiếp lên điện thoại Android thật và kiểm thử toàn bộ các chức năng chính:
 
-![Mở và build dự án trên Android Studio](images/04-android-studio-build.png)
+### 9.1. Tiện ích Ghi chú từ mới tiếng Trung Giản thể ngoài màn hình chính
+Widget hiển thị trực tiếp từ vựng Giản thể (*过去 – guòqù – Quá khứ, đã qua*) kèm câu ví dụ và 2 nút *Từ khác* / *Đã nhớ* hoạt động ngay ngoài màn hình chính mà không cần mở app.
 
-## 10. Quá trình build APK
+![Tiện ích ghi chú từ mới VocabGo ngoài màn hình chính](images/06-widget-man-hinh-chinh.jpg)
 
-- **Ngày thực hiện:** [Điền ngày]
-- **Mô tả thao tác:** Chạy lệnh `.\gradlew.bat assembleDebug` hoặc chọn **Build > Build Bundle(s) / APK(s) > Build APK(s)** để xuất file `app/build/outputs/apk/debug/app-debug.apk`.
+### 9.2. Trang chủ (Dashboard), Lộ trình HSK 1–6 & Biểu đồ học tập 7 ngày
 
-## 11. Kết quả chạy thử trên điện thoại
+![Giao diện Trang chủ Dashboard và lộ trình HSK 1-6](images/07-giao-dien-trang-chu.jpg)
 
-- **Ngày thực hiện:** [Điền ngày]
-- **Thiết bị thử nghiệm:** [Điền tên điện thoại / máy ảo và phiên bản Android]
-- **Kết quả kiểm thử:** [Ghi nhận kết quả thực tế sau khi kiểm thử từng màn hình.]
+![Biểu đồ học tập 7 ngày và danh sách chủ đề đang học](images/08-bieu-do-va-chu-de.jpg)
 
-![Ứng dụng chạy trên điện thoại](images/05-app-chay-tren-dien-thoai.png)
+### 9.3. Kho từ vựng Tiếng Trung Giản thể & Học bằng Flashcard 3D
 
-### Ảnh chụp các màn hình chức năng chính
+![Kho từ vựng Tiếng Trung Giản thể tìm kiếm và lọc HSK](images/09-kho-tu-vung.jpg)
 
-- **Trang chủ (Dashboard):**
-  ![Giao diện Trang chủ](images/06-giao-dien-trang-chu.png)
-- **Học bằng Flashcard:**
-  ![Giao diện Flashcard](images/07-giao-dien-flashcard.png)
-- **Dịch câu & Phân tích ngữ pháp:**
-  ![Giao diện Dịch câu](images/08-giao-dien-dich-cau.png)
-- **Kiểm tra từ vựng (Quiz):**
-  ![Giao diện Kiểm tra](images/09-giao-dien-kiem-tra.png)
-- **Thống kê học tập:**
-  ![Giao diện Thống kê](images/10-giao-dien-thong-ke.png)
+![Học từ vựng bằng Flashcard lật 3D](images/10-giao-dien-flashcard.jpg)
 
-## 12. Những khó khăn và hướng phát triển
+### 9.4. Dịch thuật, Phân tích câu & Nhập giọng nói (Micro)
 
-### Khó khăn gặp phải
-- [Ghi lại khó khăn thực tế khi cấu hình Gradle/JDK, kiểm thử TTS tiếng Trung hoặc xin quyền thông báo trên thiết bị của bạn.]
+![Giao diện Dịch thuật và Phân tích câu hai chiều](images/11-giao-dien-dich-cau.jpg)
+
+![Nhập câu tiếng Trung bằng giọng nói qua Micro](images/12-nhap-giong-noi-mic.jpg)
+
+### 9.5. Cá nhân, Ghim tiện ích & Cài đặt nhắc nhở hằng ngày
+
+![Màn hình Cá nhân và lối tắt ghim ghi chú ra màn hình chính](images/13-ca-nhan-tien-ich.jpg)
+
+![Cài đặt cấp độ HSK, nhắc nhở hằng ngày, phát âm TTS và Dark Mode](images/14-cai-dat-nhac-nho.jpg)
+
+## 10. Những khó khăn gặp phải và hướng phát triển
+
+### Khó khăn gặp phải và cách khắc phục
+- **Nhập giọng nói (Micro) trên điện thoại Android:** Khi thử nghiệm ban đầu, thiết bị chưa cài gói *Speech Recognition & Synthesis from Google* nên chưa mở được hộp thoại nhận dạng giọng nói. Em đã bổ sung khai báo `<queries>` cho Android 11+, thêm cơ chế dự phòng `SpeechRecognizer` trực tiếp trong app, đồng thời cài gói dịch vụ giọng nói của Google trên điện thoại để tính năng hoạt động ổn định.
+- **Tối ưu hiệu năng nạp hơn 5.600 từ vựng:** Đã đóng gói dữ liệu thành `assets/vocab_seed.json` và nạp trong 1 transaction Room duy nhất để ứng dụng mở nhanh và mượt.
 
 ### Hướng phát triển trong tương lai
 - Bổ sung thuật toán lặp lại ngắt quãng (Spaced Repetition – SM-2) nâng cao cho Flashcard.
-- Hỗ trợ luyện viết nét chữ Hán (Stroke Order) trực tiếp trên màn hình cảm ứng.
-- Đồng bộ dữ liệu học tập đa thiết bị qua tài khoản đám mây.
-- Mở rộng bộ dữ liệu đầy đủ theo danh mục HSK 3.0 chính thức và thêm bài luyện nghe.
+- Hỗ trợ luyện viết thứ tự nét chữ Hán Giản thể (Stroke Order) trực tiếp trên màn hình cảm ứng.
+- Đồng bộ tiến độ học tập qua tài khoản đám mây để học trên nhiều thiết bị.
